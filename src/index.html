@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brick Bot Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c6e8ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brick Bot Lab">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<!--LAUNCH_IMAGES-->
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="decor" aria-hidden="true">
+<svg viewBox="0 0 200 150" class="outline one"><g id="brick" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="4"><path d="M8 67 124 17l68 31v50l-117 47L8 115Zm0 0 67 30 117-49M75 97v48"/><g fill="#c7e8ff"><g id="knob"><path d="M26 53v10c0 10 30 10 30 0V53"/><ellipse cx="41" cy="53" rx="15" ry="7"/></g><use href="#knob" x="41" y="-17"/><use href="#knob" x="82" y="-34"/><use href="#knob" x="32" y="15"/><use href="#knob" x="73" y="-2"/><use href="#knob" x="114" y="-19"/></g></g></svg>
+<svg viewBox="0 0 200 150" class="outline two"><use href="#brick"/></svg>
+<b></b><b></b><b></b><b></b><b></b><b></b>
+</div>
+<header>
+<h1><svg viewBox="0 0 80 78" aria-hidden="true" stroke="#102848" stroke-width="4" stroke-linejoin="round" transform="rotate(-8)">
+ <path fill="#fa2436" d="m5 21 45-9 23 9v44L28 75 5 64Z"/>
+ <path fill="#c90e27" d="m5 21 23 10v44L5 64Z"/><path fill="#ff6b5c" d="m5 21 45-9 23 9-45 10Z"/>
+ <g fill="#ff3842" stroke-width="3"><path d="M13 13v8c0 6 18 6 18 0v-8M36 8v8c0 6 18 6 18 0V8"/><ellipse fill="#ff8573" cx="22" cy="13" rx="9" ry="4"/><ellipse fill="#ff8573" cx="45" cy="8" rx="9" ry="4"/></g>
+ <g fill="white" stroke-width="2.9"><ellipse cx="40" cy="46" rx="8" ry="10"/><ellipse cx="59" cy="42" rx="8" ry="10"/></g><path stroke-linecap="round" d="M40 48v1m18-5v1M45 61q6 4 12-3" stroke-width="5" fill="none"/>
+</svg><span>BRICK <em>BOT LAB</em></span></h1>
+<nav><button id="stories"><svg viewBox="0 0 24 24" fill="#fff" stroke="#302564" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 2 1 4v15q6-2 11 2 5-4 11-2V4Q17 2 12 6v15"/><path fill="#ffbe00" stroke="none" d="m6 6 1.2 2.6L10 9l-2 2 .5 3L6 12.5 3.5 14l.5-3-2-2 2.8-.4Z"/><path d="M15 9l5-1m-5 5 5-1"/></svg>Stories</button><button id="leave" hidden>Exit story</button><button hidden id="install"><i data-icon="ios"></i>Add to iPad</button><button id="phone" title="Open on a phone" aria-label="Open on a phone" data-icon="phone"></button><button id="sound" title="Sound on" aria-label="Sound on" data-icon="sound"></button><button id="full" aria-label="Full screen" title="Full screen" data-icon="expand"></button></nav>
+</header>
+<main>
+<section id="display" aria-label="Robot viewer">
+<canvas id="scene" aria-label="Eli’s 3D brick transformer. Drag to turn and pinch to zoom." tabindex="0"></canvas>
+<div id="place"></div>
+<div id="bubble" role="status"></div>
+<div id="camera"><button id="in" aria-label="Zoom in" title="Zoom in" data-icon="plus"></button><button id="out" aria-label="Zoom out" title="Zoom out" data-icon="minus"></button><button id="home" aria-label="Home view" title="Home view" data-icon="home"></button></div>
+<div class="hint"><i data-icon="orbit"></i>Drag to rotate<span></span><strong id="zoomHint">Scroll to zoom</strong></div>
+</section>
+<aside>
+<div id="deck">
+<div class="title"><i data-icon="game"></i><h2>Control deck</h2><div id="mode"><b></b><span>Robot</span></div></div>
+<div id="tabs"><button data-tab="moves" class="active"><i data-icon="bolt"></i>Moves</button><button data-tab="pose"><i data-icon="pose"></i>Pose</button><button data-tab="build"><i data-icon="brick"></i>Build</button></div>
+<div id="pages">
+<div id="moves"></div>
+<div id="pose" hidden></div>
+<div id="build" hidden>
+<div class="spread"><label for="spread">Separate bricks</label><output id="percent">0%</output></div>
+<input type="range" id="spread" min="0" max="100" value="0">
+<div class="line"><button id="apart">Explode</button><button id="back">Assemble</button></div>
+<div class="line"><button data-view="0,.04">Front</button><button data-view="1.571,0">Side</button><button data-view="3.142,.06">Back</button></div>
+<button id="spin"><i data-icon="orbit"></i>Auto-rotate</button>
+<a id="download" href="./Brick-Bot.glb" download><i data-icon="download"></i>Save 3D model</a>
+</div>
+</div>
+<div id="gear"><button id="equip"><svg viewBox="0 0 40 32" fill="#232e42" stroke="#101c34" stroke-width="2"><g transform="rotate(-24 20 16)"><rect x="3" y="7" width="34" height="18" rx="9"/><circle cx="12" cy="16" r="5" fill="#a6d6ff"/><circle cx="28" cy="16" r="5" fill="#a6d6ff"/></g></svg><span>Blasters</span></button><button id="pack" hidden>Pack</button><button id="fire"><i data-icon="bolt"></i>Fire!</button></div>
+<button id="transform"><i data-icon="bolt"></i><span>Transform</span><b></b></button>
+<div id="foot"><button id="pause"><i data-icon="pause"></i><span>Pause</span></button><button id="reset"><i data-icon="reset"></i>Reset</button></div>
+</div>
+<section id="theater" hidden>
+<div id="chapter"></div>
+<h2 id="bookname"></h2>
+<div id="track"><div></div></div>
+<span id="speaker"></span>
+<p id="line" aria-live="polite"></p>
+<div id="options"></div>
+<div id="transport"><button id="repeat" aria-label="Hear again" data-icon="reset"></button><button id="hold"></button><button id="next">Next ›</button></div>
+</section>
+</aside>
+</main>
+<dialog id="library" aria-labelledby="bookshelf"><button id="shut" aria-label="Close" data-icon="close"></button><h2 id="bookshelf">Pick an adventure!</h2><div id="covers"></div></dialog>
+<dialog id="share"><button id="close" aria-label="Close" data-icon="close"></button><h2>Play on a phone</h2><p>Scan to play.</p><img id="qr" alt="Scan to open Brick Bot Lab"><a id="address"></a><p></p><a href="./Brick-Bot.mp4" id="movie" target="_blank" rel="noopener">Watch the 20-second movie</a></dialog>
+<dialog id="guide" aria-labelledby="guidehead">
+<img width="84" height="84" alt="" id="appBadge">
+<h2 id="guidehead">Add Brick Bot Lab</h2>
+<ol><li>In Safari, tap <i data-icon="ios"></i> <strong>Share</strong>.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Leave <strong>Open as Web App</strong> on if shown, then tap <strong>Add</strong>.</li></ol>
+<button id="gotit">Got it!</button>
+</dialog>
+<noscript>Turn on JavaScript to play with Eli’s robot.</noscript>
+<script>/*JS*/</script>
+</body></html>

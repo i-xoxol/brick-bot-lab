@@ -1,0 +1,5 @@
+docs/** linguist-generated=true
+src/ao.js linguist-generated=true
+*.mp3 binary
+*.mp4 binary
+*.glb binary

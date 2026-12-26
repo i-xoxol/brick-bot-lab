@@ -1,0 +1,6 @@
+node_modules/
+tests/*.png
+*.log
+.env*
+*.wav
+.DS_Store
